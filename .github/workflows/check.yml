@@ -30,6 +30,11 @@ jobs:
       - run: python -m unittest discover -s tests -v
         env:
           PYTHONPATH: src
-      - run: python -m unittest discover -s ci -p 'test_*.py' -v
+      - name: Check batch sum contract
+        run: |
+          python -m unittest discover -s ci -p 'test_*.py' -v || {
+            echo "::error file=src/batch.py,line=1::Batch sum contract failed."
+            exit 1
+          }
         env:
           PYTHONPATH: src
