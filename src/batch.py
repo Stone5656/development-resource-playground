@@ -1,5 +1,7 @@
 """整数バッチを集計する。"""
 
+from calculator import add
+
 
 def item_count(values: list[int]) -> int:
     """入力の件数を返す。"""
@@ -7,5 +9,10 @@ def item_count(values: list[int]) -> int:
 
 
 def sum_values(values: list[int]) -> int:
-    """検証用に単純加算する。"""
-    return sum(values)
+    """整数値の合計を計算する。空のリストは0を返す。"""
+    if not values:
+        return 0
+    total = 0
+    for value in values:
+        total = add(total, value)
+    return total
