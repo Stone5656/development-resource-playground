@@ -9,7 +9,7 @@ def item_count(values: list[int]) -> int:
 
 
 def sum_values(values: list[int]) -> int:
-    """整数値の合計を計算する。空のリストは0を返す。"""
+    """整数値の合計を計算する。値は共有されたcalculator.addヘルパーを使用して累積されます。空のリストは0を返します。"""
     if not values:
         return 0
     total = 0
